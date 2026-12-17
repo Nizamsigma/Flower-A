@@ -106,4 +106,9 @@ footer{padding:40px 6vw;display:flex;justify-content:space-between;flex-wrap:wra
 
 /* HP tegak: tampilkan video utuh */
 @media(orientation:portrait){.scrub>div{background:#000}.scrub video{object-fit:contain}}
-.frame img{transform:scale(1.4);transform-origin:right bottom}
+
+/* ambient light di banner video */
+.scrub>div{background:var(--bg)}
+.scrub video,.scrub canvas{position:absolute;inset:0;margin:auto;width:min(84vw,135vh);height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:24px}
+.scrub canvas{filter:blur(70px) saturate(2) brightness(1.6)}
+.scrub video{box-shadow:0 0 90px #e11d3640}
