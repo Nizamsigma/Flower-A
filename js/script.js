@@ -91,3 +91,25 @@ all('.work .pic').forEach(p=>{
 });
 if($('#box'))$('#box').onclick=()=>$('#box').classList.remove('open');
 addEventListener('keydown',e=>{if(e.key==='Escape'){toggle(false);$('#box')?.classList.remove('open')}});
+
+// video maju-mundur mengikuti scroll
+const sc=$('.scrub');
+if(sc){
+  const vid=sc.querySelector('video'); let now=0;
+  addEventListener('touchstart',()=>vid.play().then(()=>vid.pause()).catch(()=>{}),{once:true});
+  (function step(){
+    const r=sc.getBoundingClientRect();
+    const p=Math.min(Math.max(-r.top/(r.height-innerHeight),0),1);
+    if(vid.duration){
+      now+=(p*vid.duration-now)*.12;
+      if(!vid.seeking&&Math.abs(vid.currentTime-now)>.02)vid.currentTime=now;
+    }
+    // transisi: membesar saat masuk, mengecil saat keluar
+    if(!calm){
+      const k=Math.min(Math.max(r.top/innerHeight,(innerHeight-r.bottom)/innerHeight,0),1);
+      vid.parentNode.style.clipPath=`inset(${k*14}% ${k*10}% round ${k*48}px)`;
+      vid.style.transform=`scale(${1+k*.25})`;
+    }
+    requestAnimationFrame(step);
+  })();
+}
