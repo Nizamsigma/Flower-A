@@ -1,0 +1,5 @@
+Taruh gambar di folder ini dengan nama:
+kaneki.jpg, hutao-ikon.jpg, hutao-hantu.jpg, hutao-hero.jpg,
+skin-gta.jpg, foto.jpg, anime.jpg
+
+Selain kaneki.jpg, kalau file belum ada, web memakai link gambar lama.
