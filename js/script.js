@@ -96,6 +96,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){toggle(false);$('#box')?.cla
 const sc=$('.scrub');
 if(sc){
   const vid=sc.querySelector('video'); let now=0;
+  // ambient light: salinan kecil video yang diburamkan di belakangnya
+  const glow=document.createElement('canvas'); glow.width=32; glow.height=18;
+  vid.before(glow);
+  const kuas=glow.getContext('2d');
   addEventListener('touchstart',()=>vid.play().then(()=>vid.pause()).catch(()=>{}),{once:true});
   (function step(){
     const r=sc.getBoundingClientRect();
@@ -107,9 +111,9 @@ if(sc){
     // transisi: membesar saat masuk, mengecil saat keluar
     if(!calm){
       const k=Math.min(Math.max(r.top/innerHeight,(innerHeight-r.bottom)/innerHeight,0),1);
-      vid.parentNode.style.clipPath=`inset(${k*14}% ${k*10}% round ${k*48}px)`;
-      vid.style.transform=`scale(${1+k*.25})`;
+      vid.style.transform=glow.style.transform=`scale(${1-k*.2})`;
     }
+    if(vid.readyState>=2)kuas.drawImage(vid,0,0,32,18);
     requestAnimationFrame(step);
   })();
 }
