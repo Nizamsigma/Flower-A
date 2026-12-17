@@ -87,7 +87,7 @@ all('.work .pic').forEach(p=>{
   p.addEventListener('mousemove',e=>{if(calm)return;const r=p.getBoundingClientRect();
     p.style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*14}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*14}deg)`});
   p.addEventListener('mouseleave',()=>p.style.transform='');
-  p.onclick=()=>{$('#box img').src=p.querySelector('img').src;$('#box').classList.add('open')};
+  p.onclick=()=>{if(!p.querySelector('img').naturalWidth)return;$('#box img').src=p.querySelector('img').src;$('#box').classList.add('open')};
 });
 if($('#box'))$('#box').onclick=()=>$('#box').classList.remove('open');
 addEventListener('keydown',e=>{if(e.key==='Escape'){toggle(false);$('#box')?.classList.remove('open')}});
