@@ -106,3 +106,4 @@ footer{padding:40px 6vw;display:flex;justify-content:space-between;flex-wrap:wra
 
 /* HP tegak: tampilkan video utuh */
 @media(orientation:portrait){.scrub>div{background:#000}.scrub video{object-fit:contain}}
+.frame img{transform:scale(1.4);transform-origin:right bottom}
