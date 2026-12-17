@@ -88,3 +88,9 @@ footer{padding:40px 6vw;display:flex;justify-content:space-between;flex-wrap:wra
 #box img{max-width:90vw;max-height:86vh;border-radius:16px}
 .cta{text-align:center}
 .page{padding-top:150px;min-height:85vh}
+
+/* nama file tampil selama gambarnya belum ada */
+.frame,.pic{position:relative}
+[data-file]::before{content:attr(data-file);position:absolute;inset:0;display:grid;place-items:center;color:var(--dim)}
+.frame img,.pic img{position:relative;z-index:1}
+.banner img{z-index:1}
